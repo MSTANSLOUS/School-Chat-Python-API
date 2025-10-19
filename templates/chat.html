@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>School Chat Pro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background-elements">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>💬 School Chat Pro</h1>
+                    <div class="room-info">
+                        <span id="currentRoom">General</span>
+                        <span class="online-count" id="onlineCount">0 online</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button id="refreshBtn" class="refresh-btn" title="Refresh Chat">
+                        🔄 Refresh
+                    </button>
+                    <div class="user-menu">
+                        <span id="userDisplayName">{{ user.display_name }}</span>
+                        <button id="logoutBtn" class="logout-btn">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Sidebar Navigation -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-header">
+                        <h3>🏫 Classrooms</h3>
+                        <button id="sidebarToggle" class="sidebar-toggle">☰</button>
+                    </div>
+                    <div class="rooms-list" id="roomsList">
+                        <div class="room-item active" data-room="general">
+                            🏠 General Chat
+                        </div>
+                        <div class="room-item" data-room="math">
+                            📐 Mathematics
+                        </div>
+                        <div class="room-item" data-room="science">
+                            🔬 Science Lab
+                        </div>
+                        <div class="room-item" data-room="english">
+                            📚 English Class
+                        </div>
+                        <div class="room-item" data-room="programming">
+                            💻 Programming
+                        </div>
+                    </div>
+                    
+                    <div class="create-room">
+                        <input type="text" id="newRoomInput" placeholder="Create room...">
+                        <button id="createRoomBtn">➕</button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="online-header">
+                        <h3>👥 Online Now</h3>
+                        <button id="refreshUsersBtn" class="refresh-small" title="Refresh Users">↻</button>
+                    </div>
+                    <div class="users-list" id="usersList">
+                        <div class="user-item">
+                            <span class="user-status"></span>
+                            <span class="user-name">Loading users...</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Chat Area -->
+            <main class="chat-container">
+                <!-- Messages Display -->
+                <div class="messages-container" id="messagesContainer">
+                    <div class="welcome-message">
+                        <h3>Welcome to School Chat Pro! 🎉</h3>
+                        <p>Start connecting with your classmates in real-time!</p>
+                        <div style="margin-top: 20px; font-size: 0.9rem; opacity: 0.7;">
+                            <p>💡 <strong>Pro Tips:</strong></p>
+                            <p>• Switch between different classrooms</p>
+                            <p>• See who's online in real-time</p>
+                            <p>• Your messages sync across all devices</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Message Input -->
+                <div class="input-container">
+                    <div class="input-group">
+                        <input type="text" id="messageInput" 
+                               placeholder="Type your message here... ✨" 
+                               maxlength="500" 
+                               autocomplete="off"
+                               aria-label="Type your message">
+                        <button id="sendButton" class="send-btn">
+                            <span>Send</span>
+                        </button>
+                    </div>
+                    <div class="input-hint">
+                        Press Enter to send • Messages update in real-time
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>

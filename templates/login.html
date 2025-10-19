@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>School Chat - Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>💬 School Chat</h1>
+                <p>Connect with your classmates</p>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required minlength="3" autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required minlength="6" autocomplete="current-password">
+                </div>
+
+                <button type="submit" class="auth-btn">
+                    <span>Sign In</span>
+                </button>
+            </form>
+
+            <div class="auth-divider">
+                <span>or create account</span>
+            </div>
+
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="reg_username">Choose Username</label>
+                    <input type="text" id="reg_username" name="username" required minlength="3" autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="reg_display_name">Display Name</label>
+                    <input type="text" id="reg_display_name" name="display_name" required autocomplete="name">
+                    <small>This is how others will see you</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg_password">Password</label>
+                    <input type="password" id="reg_password" name="password" required minlength="6" autocomplete="new-password">
+                </div>
+
+                <button type="submit" class="auth-btn secondary">
+                    <span>Create Account</span>
+                </button>
+            </form>
+
+            <div id="authMessage" class="auth-message"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='auth.js') }}"></script>
+</body>
+</html>

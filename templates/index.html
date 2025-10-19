@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Chat App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1>💬 School Chat</h1>
+                <div class="user-info">
+                    <input type="text" id="usernameInput" placeholder="Your Name" maxlength="20">
+                    <select id="roomSelect">
+                        <option value="general">General</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Chat Container -->
+        <main class="chat-container">
+            <!-- Messages Area -->
+            <div class="messages-container" id="messagesContainer">
+                <div class="welcome-message">
+                    <h3>Welcome to School Chat! 👋</h3>
+                    <p>Enter your name and start chatting with your classmates!</p>
+                </div>
+            </div>
+
+            <!-- Message Input -->
+            <div class="input-container">
+                <div class="input-group">
+                    <input type="text" id="messageInput" placeholder="Type your message..." maxlength="500">
+                    <button id="sendButton" class="send-btn">
+                        <span>Send</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Online Users Sidebar (optional) -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>Classrooms</h3>
+            </div>
+            <div class="rooms-list" id="roomsList">
+                <!-- Rooms will be populated by JavaScript -->
+            </div>
+        </aside>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
